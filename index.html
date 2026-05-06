@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stop Paying Just the Minimum — A No-BS Guide to Getting Out of Credit Card Debt</title>
+<meta name="description" content="If you're stuck on credit card minimums, you're not alone. See the vetted providers actually worth your time." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #0e0d0c;
+    --bg-2: #15130f;
+    --surface: #1c1a16;
+    --surface-2: #232019;
+    --line: #2e2a22;
+    --text: #f5efe4;
+    --text-mute: #9c9486;
+    --text-dim: #6b6359;
+    --accent: #ffb547;
+    --accent-deep: #e09728;
+    --accent-glow: rgba(255, 181, 71, 0.18);
+    --green: #7dd87d;
+    --red: #ff8a6b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Geist', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ambient glow at the top */
+  body::before {
+    content: "";
+    position: fixed;
+    top: -300px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 700px;
+    background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Grain texture */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* ——— Top bar ——— */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: rise 0.7s ease-out 0.1s forwards;
+  }
+  .logo {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .logo span {
+    color: var(--accent);
+    font-style: normal;
+    font-family: 'Geist', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    margin-left: 2px;
+  }
+  .topbar .pulse {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-weight: 500;
+  }
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 0 rgba(125, 216, 125, 0.7);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(125, 216, 125, 0.6); }
+    70%  { box-shadow: 0 0 0 8px rgba(125, 216, 125, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(125, 216, 125, 0); }
+  }
+
+  /* ——— Hero ——— */
+  .hero {
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: rise 0.9s ease-out 0.25s forwards;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 181, 71, 0.08);
+    border: 1px solid rgba(255, 181, 71, 0.25);
+    color: var(--accent);
+    padding: 6px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+  .badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  h1 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: clamp(42px, 6.5vw, 64px);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    margin-bottom: 22px;
+    color: var(--text);
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  h1 .strike {
+    text-decoration: line-through;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 3px;
+    color: var(--text-mute);
+  }
+
+  .hero-deck {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--text-mute);
+    margin-bottom: 36px;
+    max-width: 92%;
+  }
+  .hero-deck strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ——— The CTA card (the star of the show) ——— */
+  .cta-card {
+    background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 28px 24px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: rise 0.9s ease-out 0.45s forwards;
+  }
+  .cta-card::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: -1px; right: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
+  }
+  .cta-card::after {
+    content: "";
+    position: absolute;
+    top: -100px;
+    right: -80px;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, var(--accent-glow), transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .cta-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 26px;
+    line-height: 1.15;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    flex: 1;
+    min-width: 240px;
+  }
+  .cta-title em { color: var(--accent); font-style: italic; }
+
+  .cta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(125, 216, 125, 0.1);
+    border: 1px solid rgba(125, 216, 125, 0.3);
+    color: var(--green);
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .cta-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 18px 0 22px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    z-index: 2;
+  }
+  .feat {
+    text-align: center;
+  }
+  .feat-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--accent);
+    line-height: 1.1;
+    margin-bottom: 2px;
+    letter-spacing: -0.01em;
+  }
+  .feat-num em { font-style: italic; }
+  .feat-label {
+    font-size: 11px;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+  }
+
+  .cta-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    background: var(--accent);
+    color: #1a1308;
+    text-decoration: none;
+    padding: 18px 24px;
+    font-family: 'Geist', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.005em;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.18s ease;
+    position: relative;
+    z-index: 2;
+  }
+  .cta-button:hover {
+    background: #ffc266;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px -10px rgba(255, 181, 71, 0.5);
+  }
+  .cta-button .arrow { transition: transform 0.2s ease; font-size: 18px; }
+  .cta-button:hover .arrow { transform: translateX(4px); }
+
+  .cta-foot {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-dim);
+    flex-wrap: wrap;
+    gap: 8px;
+    position: relative;
+    z-index: 2;
+  }
+  .cta-foot .check { color: var(--green); margin-right: 4px; }
+
+  /* ——— Section divider ——— */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 64px 0 36px;
+    color: var(--text-dim);
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .divider span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+  }
+
+  /* ——— Article body ——— */
+  .article h2 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 36px 0 16px;
+    color: var(--text);
+  }
+  .article h2 em { font-style: italic; color: var(--accent); }
+
+  .article p {
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: var(--text-mute);
+    margin-bottom: 18px;
+  }
+  .article p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ——— Comparison cards ——— */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 28px 0;
+  }
+  .method {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 20px;
+    transition: border-color 0.3s ease;
+  }
+  .method:hover { border-color: var(--accent); }
+  .method-num {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .method-name {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .method-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-mute);
+  }
+  .method-desc strong { color: var(--text); font-weight: 500; }
+
+  /* ——— Red flag list ——— */
+  .flags {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--red);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin: 28px 0;
+  }
+  .flags-title {
+    font-family: 'Geist', sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--red);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .flags ul { list-style: none; padding: 0; }
+  .flags li {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--text-mute);
+    padding: 10px 0 10px 24px;
+    position: relative;
+    border-top: 1px solid var(--line);
+  }
+  .flags li:first-child { border-top: none; }
+  .flags li::before {
+    content: "✕";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    color: var(--red);
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  /* ——— Bottom CTA ——— */
+  .cta-bottom {
+    margin-top: 56px;
+    padding: 32px 28px;
+    background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface) 100%);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-bottom::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center top, var(--accent-glow), transparent 60%);
+    pointer-events: none;
+  }
+  .cta-bottom h3 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .cta-bottom h3 em { font-style: italic; color: var(--accent); }
+  .cta-bottom p {
+    font-size: 14.5px;
+    color: var(--text-mute);
+    margin-bottom: 22px;
+    position: relative;
+  }
+
+  .cta-bottom .cta-button { max-width: 360px; margin: 0 auto; }
+
+  /* ——— Footer ——— */
+  .foot {
+    margin-top: 60px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  /* ——— Animations ——— */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .article, .cta-bottom {
+    opacity: 0;
+    animation: rise 0.9s ease-out 0.7s forwards;
+  }
+
+  /* ——— Mobile ——— */
+  @media (max-width: 600px) {
+    .wrap { padding: 24px 18px 60px; }
+    .compare { grid-template-columns: 1fr; }
+    .cta-features { grid-template-columns: 1fr; gap: 8px; padding: 12px 0; }
+    .feat { text-align: left; display: flex; align-items: baseline; gap: 10px; }
+    .feat-num { font-size: 18px; }
+    .cta-card { padding: 24px 22px 22px; }
+    .cta-title { font-size: 22px; }
+    .cta-foot { justify-content: flex-start; }
+    .article p { font-size: 16px; }
+    .article h2 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="logo">The Ledger<span>.</span></div>
+    <div class="pulse"><span class="pulse-dot"></span> Updated this week</div>
+  </header>
+
+  <section class="hero">
+    <div class="badge">Editor's Pick · Debt Relief 2026</div>
+
+    <h1>Done with <span class="strike">minimum payments?</span> <em>Here's the way out.</em></h1>
+
+    <p class="hero-deck">If 28% APR is eating your paycheck, the smartest first move isn't another budgeting app — it's seeing which debt relief companies actually deliver. <strong>Forbes Advisor vetted the entire industry.</strong> The results are below.</p>
+
+    <div class="cta-card">
+      <div class="cta-head">
+        <div class="cta-title">See Forbes Advisor's <em>vetted list</em> of debt relief companies</div>
+        <div class="cta-tag">✓ Free to view</div>
+      </div>
+
+      <div class="cta-features">
+        <div class="feat">
+          <div class="feat-num">10+</div>
+          <div class="feat-label">Companies<br/>compared</div>
+        </div>
+        <div class="feat">
+          <div class="feat-num">24–48<em>mo</em></div>
+          <div class="feat-label">Typical<br/>resolution</div>
+        </div>
+        <div class="feat">
+          <div class="feat-num">$0</div>
+          <div class="feat-label">Email<br/>required</div>
+        </div>
+      </div>
+
+      <a href="https://www.forbes.com/advisor/m/best-debt-relief-companies/" target="_blank" rel="noopener noreferrer" class="cta-button">
+        Compare providers on Forbes
+        <span class="arrow">→</span>
+      </a>
+
+      <div class="cta-foot">
+        <span><span class="check">✓</span> Independent editorial review</span>
+        <span>Opens forbes.com</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span>Need more context first? Read on</span></div>
+
+  <article class="article">
+
+    <h2>Why the minimum payment is a <em>trap</em></h2>
+
+    <p>At 28% APR, paying the minimum on a $10,000 balance can stretch your payoff timeline close to two decades — and you'll spend more on interest than the original debt. The math isn't your fault. The product is built that way.</p>
+
+    <p>Most people stuck on minimums aren't bad with money. They got hit by something structural: <strong>inflation outpacing wages, a medical bill, a layoff, a divorce.</strong> Recognizing that is step one. Picking the right exit is step two.</p>
+
+    <h2>The two methods that actually work</h2>
+
+    <p>If your debt is manageable on your own, one of these structured frameworks is almost always the answer.</p>
+
+    <div class="compare">
+      <div class="method">
+        <div class="method-num">Method 01</div>
+        <div class="method-name">Avalanche</div>
+        <div class="method-desc">Attack the <strong>highest-APR card first</strong>. Mathematically the cheapest path. Best if you can stay disciplined without quick wins.</div>
+      </div>
+      <div class="method">
+        <div class="method-num">Method 02</div>
+        <div class="method-name">Snowball</div>
+        <div class="method-desc">Knock out the <strong>smallest balance first</strong>. Slightly more interest, but the early wins keep most people going.</div>
+      </div>
+    </div>
+
+    <p>A 0% balance transfer card can supercharge either method — just account for the 3–5% transfer fee and have a real plan to clear the balance before the promo rate ends.</p>
+
+    <h2>When self-help isn't enough</h2>
+
+    <p>If budgeting and balance transfers can't dig you out fast enough, formal debt relief programs become the next move. They typically run <strong>24–48 months</strong>, use an FDIC-insured dedicated savings account, and negotiate settlements with your creditors. Done right, they work. Done wrong, they make things worse — which is why provider choice matters more than almost anything else.</p>
+
+    <div class="flags">
+      <div class="flags-title">⚠ Red flags before you sign anything</div>
+      <ul>
+        <li>Any company claiming a "special government program" for credit card debt — these don't exist for standard unsecured debt.</li>
+        <li>Upfront fees demanded before any service is delivered.</li>
+        <li>No certification from the AADR or accreditation from the BBB.</li>
+        <li>Vague fee disclosures, no written contract, or pressure to decide on a phone call.</li>
+      </ul>
+    </div>
+
+    <p>The right provider is boring, transparent, and accredited. Forbes Advisor's editorial team reviews these companies on fees, settlement performance, and customer outcomes — and they're not paid by the companies they review.</p>
+
+  </article>
+
+  <section class="cta-bottom">
+    <h3>Ready to see <em>who actually delivers?</em></h3>
+    <p>Side-by-side fees, minimum debt requirements, and time-to-resolution.</p>
+    <a href="https://www.forbes.com/advisor/m/best-debt-relief-companies/" target="_blank" rel="noopener noreferrer" class="cta-button">
+      Compare providers on Forbes
+      <span class="arrow">→</span>
+    </a>
+  </section>
+
+  <footer class="foot">
+    Editorial content. The Ledger may earn a referral fee from third-party sites. We do not provide financial, legal, or tax advice — consult a qualified professional for guidance specific to your situation.
+  </footer>
+
+</div>
+
+</body>
+</html>
